@@ -1,0 +1,17 @@
+{
+  "description": "fck-prompt: give ultra-short prompts and $skill calls repo context and verification rules.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/user-prompt-submit.sh\"",
+            "timeout": 10,
+            "statusMessage": "fck-prompt: adding repo context"
+          }
+        ]
+      }
+    ]
+  }
+}

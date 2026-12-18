@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fck-prompt-voice"
+version = "1.0.0"
+description = "Push-to-talk voice capture, transcription and speech-to-spec cleaning for fck-prompt."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Ngln01ennn" }]
+keywords = ["codex", "whisper", "push-to-talk", "voice", "cli"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Environment :: Console",
+]
+# The core is stdlib-only: the OpenAI Audio API is called with urllib and WAV files are written with `wave`.
+dependencies = []
+
+[project.optional-dependencies]
+mic = ["sounddevice>=0.4.6", "numpy>=1.24"]
+hotkey = ["pynput>=1.7.6"]
+local = ["faster-whisper>=1.0.0"]
+all = ["sounddevice>=0.4.6", "numpy>=1.24", "pynput>=1.7.6", "faster-whisper>=1.0.0"]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+fck-prompt-voice = "fck_prompt_voice.hotkey:main"
+
+[project.urls]
+Homepage = "https://github.com/Ngln01ennn/fck-prompt"
+
+[tool.setuptools]
+packages = ["fck_prompt_voice"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

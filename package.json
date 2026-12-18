@@ -1,0 +1,25 @@
+{
+  "name": "fck-prompt",
+  "version": "1.0.0",
+  "description": "Stop typing prompts for GPT-6.3 Astra: one-word Codex skills and cross-platform push-to-talk into codex exec.",
+  "license": "MIT",
+  "author": "Ngln01ennn",
+  "repository": { "type": "git", "url": "git+https://github.com/Ngln01ennn/fck-prompt.git" },
+  "homepage": "https://github.com/Ngln01ennn/fck-prompt#readme",
+  "keywords": ["codex", "codex-plugin", "gpt-6.3-astra", "voice", "push-to-talk", "whisper", "cli"],
+  "type": "module",
+  "bin": { "fck-prompt": "cli/dist/index.js" },
+  "files": ["cli/dist", "skills", "templates", "hooks", "voice/fck_prompt_voice", "voice/pyproject.toml", "voice/README.md", ".codex-plugin", ".agents"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "tsc -p cli/tsconfig.json",
+    "test": "vitest run --root cli",
+    "validate": "node cli/dist/index.js validate",
+    "prepare": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.2.0"
+  }
+}

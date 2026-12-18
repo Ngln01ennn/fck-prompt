@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Codex plugin manifest (.codex-plugin/plugin.json) as used by fck-prompt",
+  "type": "object",
+  "required": ["name", "version", "description"],
+  "properties": {
+    "name": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "description": { "type": "string", "minLength": 10 },
+    "author": { "type": "object", "properties": { "name": { "type": "string" }, "email": { "type": "string" }, "url": { "type": "string" } }, "required": ["name"] },
+    "homepage": { "type": "string" },
+    "repository": { "type": "string" },
+    "license": { "type": "string" },
+    "keywords": { "type": "array", "items": { "type": "string" } },
+    "skills": { "type": "string", "pattern": "^\\./" },
+    "hooks": { "type": "string", "pattern": "^\\./" },
+    "interface": { "type": "object", "properties": { "displayName": { "type": "string" }, "shortDescription": { "type": "string" }, "category": { "type": "string" } } }
+  },
+  "additionalProperties": false
+}

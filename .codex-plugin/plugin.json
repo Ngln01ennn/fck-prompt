@@ -1,0 +1,17 @@
+{
+  "name": "fck-prompt",
+  "version": "1.0.0",
+  "description": "Six one-word skills ($ship, $fix, $ui, $review, $voice, $autoprompt) and a UserPromptSubmit hook that turn rough thoughts into executable GPT-6.3 Astra tasks.",
+  "author": { "name": "Ngln01ennn", "url": "https://github.com/Ngln01ennn" },
+  "homepage": "https://github.com/Ngln01ennn/fck-prompt",
+  "repository": "https://github.com/Ngln01ennn/fck-prompt",
+  "license": "MIT",
+  "keywords": ["codex", "skills", "voice", "gpt-6.3-astra", "prompting"],
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "fck-prompt",
+    "shortDescription": "Stop typing prompts: one-word skills and push-to-talk for GPT-6.3 Astra.",
+    "category": "Coding"
+  }
+}

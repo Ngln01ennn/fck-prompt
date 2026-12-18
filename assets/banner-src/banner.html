@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@500;600&family=Caveat:wght@700&display=block" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1500px; height: 600px; overflow: hidden; }
+  body { font-family: Inter, sans-serif; color: #111216; background-color: #F5F5F2;
+    background-image: radial-gradient(rgba(17,18,22,.06) 1px, transparent 1.3px); background-size: 22px 22px; background-position: 11px 11px; -webkit-font-smoothing: antialiased; }
+  .page { position: relative; width: 1500px; height: 600px; padding: 34px 64px 30px; display: flex; flex-direction: column; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid #D8D8E0; }
+  .top .l, .top .r { display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono'; font-size: 15px; font-weight: 500; letter-spacing: .06em; color: #111216; }
+  .top .l img { width: 30px; height: 30px; } .top .r img { width: 21px; height: 21px; }
+  .top .l span b { font-weight: 500; color: #7B7F90; }
+  .main { flex: 1; display: grid; grid-template-columns: 700px 1fr; gap: 44px; align-items: center; }
+  h1 { font-weight: 800; font-size: 124px; line-height: .95; letter-spacing: -0.06em; color: #111216; white-space: nowrap; }
+  h1 .d { color: #4F46E5; }
+  .sub { margin-top: 26px; font-size: 25px; line-height: 1.38; font-weight: 500; letter-spacing: -0.015em; color: #4A4D5A; max-width: 610px; }
+  .sub code { font-family: 'JetBrains Mono'; font-weight: 600; font-size: 22px; color: #4F46E5; background: #EEF0FF; border: 1px solid rgba(79,70,229,.25); border-radius: 7px; padding: 1px 8px; }
+  .sub b { color: #111216; font-weight: 600; }
+  .stage { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+  .box { position: relative; background: #FFFFFF; border: 1px solid #DFDFE6; border-radius: 20px; padding: 20px 22px 16px; box-shadow: 0 2px 10px rgba(17,18,22,.04), 0 18px 40px rgba(17,18,22,.06); }
+  .box .lab { font-family: 'JetBrains Mono'; font-size: 12px; letter-spacing: .1em; color: #7B7F90; text-transform: uppercase; margin-bottom: 10px; }
+  .box p { font-size: 19.5px; line-height: 1.5; color: #8C8F9C; letter-spacing: -0.005em; }
+  .box .bar { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; font-family: 'JetBrains Mono'; font-size: 13px; color: #A3A6B2; }
+  .box .bar i { width: 30px; height: 30px; border-radius: 50%; background: #E9E9EE; display: grid; place-items: center; }
+  .slash { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+  .dead { position: absolute; right: -14px; top: -62px; font-family: Caveat, cursive; font-size: 54px; color: #E5484D; transform: rotate(-6deg); }
+  .new { display: flex; align-items: center; gap: 14px; background: #FFFFFF; border: 1.5px solid #4F46E5; border-radius: 16px; padding: 14px 14px 14px 20px; box-shadow: 0 0 0 4px #EEF0FF; }
+  .new .t { flex: 1; font-family: 'JetBrains Mono'; font-size: 22px; font-weight: 600; color: #111216; }
+  .new .t em { font-style: normal; color: #4F46E5; }
+  .new .k { font-family: 'JetBrains Mono'; font-size: 12px; letter-spacing: .08em; color: #4A4D5A; border: 1px solid #DFDFE6; border-radius: 8px; padding: 6px 9px; background: #F5F5F2; text-transform: uppercase; }
+  .new .go { width: 40px; height: 40px; border-radius: 50%; background: #111216; display: grid; place-items: center; }
+  .foot { display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid #D8D8E0; }
+  .foot span { font-family: 'JetBrains Mono'; font-size: 13.5px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: #111216; border: 1px solid #DFDFE6; background: #FFFFFF; border-radius: 999px; padding: 7px 14px; }
+  .foot span i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #4F46E5; margin-right: 9px; vertical-align: 1px; }
+  .foot .r { margin-left: auto; border: 0; background: none; color: #7B7F90; padding-right: 0; }
+</style></head>
+<body><div class="page">
+  <div class="top">
+    <div class="l"><img src="codex_icon.svg" alt=""><span>Codex Plugin <b>·</b> GPT-6.3 Astra</span></div>
+    <div class="r"><img src="blossom_black.svg" alt=""><span>v1.0 · MIT</span></div>
+  </div>
+  <div class="main">
+    <div>
+      <h1>fck<span class="d">-</span>prompt</h1>
+      <div class="sub">Stop typing prompts for GPT-6.3 Astra. <b>Speak once</b> or type <code>$ship</code>.</div>
+    </div>
+    <div class="stage">
+      <div class="box" id="box">
+        <div class="lab">prompt · <span id="wc">0</span> words · typed by hand</div>
+        <p id="ptext">"Act as a senior engineer and please write a detailed, step-by-step implementation of a dark mode toggle. Consider every edge case, follow best practices, keep the code clean, add tests, explain your reasoning, and don't forget accessibility..."</p>
+        <div class="bar"><span>GPT-6.3 Astra · Medium</span><i><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" stroke="#A3A6B2" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
+        <svg class="slash" id="slash"></svg>
+        <div class="dead">dead.</div>
+        <svg class="arrow" width="120" height="70" viewBox="0 0 120 70" style="position:absolute;right:112px;top:-34px;overflow:visible"><path d="M112 10 C 80 2, 40 10, 22 46" fill="none" stroke="#E5484D" stroke-width="3" stroke-linecap="round"/><path d="M14 34 L22 48 L34 38" fill="none" stroke="#E5484D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="new"><span class="t"><em>$ship</em> dark mode toggle</span><span class="k">or hold F9</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" stroke="#FFF" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    </div>
+  </div>
+  <div class="foot">
+    <span><i></i>6 zero-prompt skills</span><span><i></i>Voice push-to-talk (Win / Mac / Linux)</span><span><i></i>100% official Codex CLI</span>
+    <span class="r">github.com/Ngln01ennn/fck-prompt</span>
+  </div>
+</div>
+<script>
+  // tactile marker strikes across each rendered line of the typed prompt, plus one big diagonal slash
+  document.fonts.ready.then(() => {
+    const box = document.getElementById('box').getBoundingClientRect();
+    const svg = document.getElementById('slash');
+    svg.setAttribute('width', box.width); svg.setAttribute('height', box.height);
+    const r = document.createRange(); r.selectNodeContents(document.getElementById('ptext'));
+    const rows = [];
+    for (const rc of r.getClientRects()) { const y = Math.round(rc.top + rc.height / 2); const row = rows.find((o) => Math.abs(o.y - y) < 6); if (row) { row.l = Math.min(row.l, rc.left); row.r = Math.max(row.r, rc.right); } else rows.push({ y, l: rc.left, r: rc.right }); }
+    let d = '';
+    rows.forEach((o, i) => { const x1 = o.l - box.left - 4, x2 = o.r - box.left + 4, y = o.y - box.top + 1, w = (i % 2 ? -1.5 : 1.5);
+      d += `M${x1},${y + w} C${x1 + (x2 - x1) * .3},${y - 2.5} ${x1 + (x2 - x1) * .7},${y + 3} ${x2},${y - w} `; });
+    svg.innerHTML = `<path d="${d}" fill="none" stroke="#E5484D" stroke-width="3.2" stroke-linecap="round" opacity=".85"/>
+      <path d="M${18},${box.height - 76} C${box.width * .35},${box.height * .62} ${box.width * .62},${box.height * .38} ${box.width - 22},${22}" fill="none" stroke="#E5484D" stroke-width="11" stroke-linecap="round" opacity=".9"/>
+      <path d="M${30},${box.height - 64} C${box.width * .36},${box.height * .66} ${box.width * .64},${box.height * .42} ${box.width - 14},${36}" fill="none" stroke="#E5484D" stroke-width="4" stroke-linecap="round" opacity=".55"/>`;
+    document.getElementById('wc').textContent = document.getElementById('ptext').textContent.trim().split(/\s+/).length;
+    document.body.dataset.ready = '1';
+  });
+</script>
+</body></html>

@@ -1,0 +1,61 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  typescript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - name: validate plugin.json, marketplace.json, hooks.json and SKILL.md frontmatter
+        run: npm run validate
+      - name: JSON schema check of .codex-plugin/plugin.json
+        run: npx --yes ajv-cli@5 validate -s schemas/plugin.schema.json -d .codex-plugin/plugin.json --spec=draft2020
+
+  python:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e "voice[dev]"
+      - run: python -m pytest voice/tests -q
+
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: bash syntax
+        run: bash -n scripts/install.sh hooks/user-prompt-submit.sh
+      - name: shellcheck
+        run: shellcheck scripts/install.sh hooks/user-prompt-submit.sh
+      - name: hook smoke test
+        run: |
+          out=$(echo '{"prompt":"$fix login"}' | sh hooks/user-prompt-submit.sh)
+          echo "$out" | grep -q '^\[fck-prompt\]'
+          test -z "$(echo '{"prompt":"a long and detailed prompt that has more than eight words in it"}' | sh hooks/user-prompt-submit.sh)"
+      - name: PowerShell parse
+        shell: pwsh
+        run: |
+          foreach ($f in 'scripts/install.ps1', 'hooks/user-prompt-submit.ps1') {
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $f), [ref]$null, [ref]$errors) | Out-Null
+            if ($errors.Count) { $errors; exit 1 }
+          }
