@@ -19,6 +19,7 @@ fi
 [ -n "$prompt" ] || exit 0
 
 words=$(printf '%s' "$prompt" | wc -w | tr -d ' ')
+# shellcheck disable=SC2016  # the $skill names are literal patterns
 case "$prompt" in
   '$ship'*|'$fix'*|'$ui'*|'$review'*|'$voice'*|'$autoprompt'*) skill_call=1 ;;
   *) skill_call=0 ;;
@@ -28,6 +29,7 @@ esac
 root=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
 branch=$(git -C "$root" rev-parse --abbrev-ref HEAD 2>/dev/null || echo "no git")
 dirty=$(git -C "$root" status --porcelain 2>/dev/null | wc -l | tr -d ' ')
+# shellcheck disable=SC2010  # directory listing is only shown as context
 top=$(ls -1A "$root" 2>/dev/null | grep -v -E '^(\.git|node_modules|\.venv|dist|build)$' | head -n 25 | tr '\n' ' ')
 
 test_cmd=""
@@ -46,7 +48,7 @@ Top level: $top
 Conventions: $agents
 Verify before you finish:
 - Inspect the relevant files before editing; keep the diff minimal and on-task.
-- Run ${test_cmd:-the project's tests or a direct check} and report the result.
+- Run ${test_cmd:-the project tests or a direct check} and report the result.
 - End with the changed files and one line on how you verified them.
 CTX
 exit 0
